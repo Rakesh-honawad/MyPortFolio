@@ -1,15 +1,16 @@
-import { Routes, Route } from "react-router-dom";
-import Home from "./components/Home";
-import Projects from "./components/Projects";
+import { Navigate, Route, Routes } from "react-router-dom";
+import { portfolio } from "./data/portfolio";
+import PortfolioHome from "./components/PortfolioHome";
+import ProjectArchive from "./components/ProjectArchive";
 
+const [homeRoute, archiveRoute] = portfolio.routes;
 
-const AppRoutes = () => {
+export default function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/project" element={<Projects />} />
+      <Route path={homeRoute.path} element={<PortfolioHome />} />
+      <Route path={archiveRoute.path} element={<ProjectArchive />} />
+      <Route path="*" element={<Navigate to={homeRoute.path} replace />} />
     </Routes>
   );
-};
-
-export default AppRoutes;
+}
