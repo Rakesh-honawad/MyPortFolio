@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { portfolio } from "../data/portfolio";
+import DarkModeWire from "./DarkModeWire";
 
 export default function ProjectArchive() {
   return (
@@ -9,7 +10,8 @@ export default function ProjectArchive() {
         <Link className="archive-back mono-label" to="/">
           <ArrowLeft aria-hidden="true" /> BACK TO SIGNAL
         </Link>
-        <span className="mono-label">ARCHIVE / 07 ENTRIES</span>
+        <span className="mono-label archive-count">ARCHIVE / 07 ENTRIES</span>
+        <DarkModeWire />
       </div>
       <header className="archive-heading content-width">
         <p className="mono-label">LEGACY SERVICES · COMPLETE PROJECT NOTES</p>

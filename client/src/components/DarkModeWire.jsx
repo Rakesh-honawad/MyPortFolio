@@ -1,99 +1,65 @@
-import { useEffect, useRef, useState } from 'react';
-import '../styles/DarkModeWire.css';
+import { useEffect, useRef, useState } from "react";
+import { Moon, Sun } from "lucide-react";
 
-const DarkModeWire = () => {
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    const savedTheme = localStorage.getItem('theme');
-    return savedTheme === 'dark';
-  });
-
+export default function DarkModeWire({ reducedMotion = false }) {
+  const [isDarkMode, setIsDarkMode] = useState(() => window.matchMedia("(prefers-color-scheme: dark)").matches);
   const [pullDistance, setPullDistance] = useState(0);
-  const pullDistanceRef = useRef(0); // ← store latest pullDistance here
   const startY = useRef(null);
+  const suppressClick = useRef(false);
 
-  // Sync pullDistance to pullDistanceRef so it's always fresh
   useEffect(() => {
-    pullDistanceRef.current = pullDistance;
-  }, [pullDistance]);
-
-  // Apply dark/light mode on theme change
-  useEffect(() => {
-    const root = document.documentElement;
-    if (isDarkMode) {
-      root.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      root.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    }
+    document.documentElement.classList.toggle("dark", isDarkMode);
+    document.documentElement.style.colorScheme = isDarkMode ? "dark" : "light";
   }, [isDarkMode]);
 
-  const handleMouseDown = (e) => {
-    e.preventDefault();
-    startY.current = e.clientY;
-    document.body.style.userSelect = 'none';
-
-    const handleMouseMove = (e) => {
-      const distance = e.clientY - startY.current;
-      if (distance > 0 && distance < 100) {
-        setPullDistance(distance);
-      }
-    };
-
-    const handleMouseUp = () => {
-      if (pullDistanceRef.current > 15) {
-        setIsDarkMode((prev) => !prev);
-      }
-      setPullDistance(0);
-      document.body.style.userSelect = '';
-      document.removeEventListener('mousemove', handleMouseMove);
-      document.removeEventListener('mouseup', handleMouseUp);
-    };
-
-    document.addEventListener('mousemove', handleMouseMove);
-    document.addEventListener('mouseup', handleMouseUp);
-  };
-   const handleTouchStart = (e) => {
-    if (window.scrollY === 0) {
-      e.preventDefault(); // Stop pull-to-refresh
-      startY.current = e.touches[0].clientY;
-    }
+  const handlePointerDown = (event) => {
+    startY.current = event.clientY;
+    event.currentTarget.setPointerCapture(event.pointerId);
   };
 
-  const handleTouchMove = (e) => {
-    const distance = e.touches[0].clientY - startY.current;
-    if (distance > 0 && distance < 100) {
-      setPullDistance(distance);
-    }
+  const handlePointerMove = (event) => {
+    if (startY.current === null) return;
+    setPullDistance(Math.max(0, Math.min(event.clientY - startY.current, 72)));
   };
 
-  const handleTouchEnd = () => {
-    if (pullDistanceRef.current > 15) {
-      setIsDarkMode((prev) => !prev);
+  const handlePointerUp = () => {
+    if (startY.current !== null && pullDistance > 14) {
+      setIsDarkMode((current) => !current);
+      suppressClick.current = true;
     }
+    startY.current = null;
     setPullDistance(0);
   };
 
+  const handleClick = () => {
+    if (suppressClick.current) {
+      suppressClick.current = false;
+      return;
+    }
+    setIsDarkMode((current) => !current);
+  };
+
+  const ThemeIcon = isDarkMode ? Sun : Moon;
 
   return (
-    <div className="rope-container">
-      <div
-        style={{ height: `${160 + pullDistance}px` }}
-        className={`rope ${pullDistance === 0 ? 'swing' : ''}`}
+    <div className={`lamp-control${reducedMotion ? " reduced-motion" : ""}`}>
+      <span className="lamp-cord" style={{ height: `${24 + pullDistance}px` }} aria-hidden="true" />
+      <button
+        className="lamp-pull"
+        type="button"
+        style={{ transform: `translateY(${pullDistance}px)` }}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        onClick={handleClick}
+        aria-label={`Pull the lamp to switch to ${isDarkMode ? "light" : "dark"} mode`}
+        aria-pressed={isDarkMode}
+        title={`Switch to ${isDarkMode ? "light" : "dark"} mode`}
       >
-        <div
-          onMouseDown={handleMouseDown}
-          onTouchStart={handleTouchStart}
-          onTouchMove={handleTouchMove}
-          onTouchEnd={handleTouchEnd}
-          style={{ transform: `translateY(${pullDistance}px)` }}
-          className="chain-handle"
-          title="Pull to toggle theme"
-          aria-label="Toggle dark mode"
-        />
-      </div>
+        <ThemeIcon aria-hidden="true" />
+      </button>
+      <span className="lamp-hint" aria-hidden="true">pull for {isDarkMode ? "day" : "night"}</span>
     </div>
   );
-};
-
-export default DarkModeWire;
+}

@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, FileText, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { portfolio } from "../data/portfolio";
+import DarkModeWire from "./DarkModeWire";
 
 function ProjectCard({ project, index, reducedMotion }) {
   return (
@@ -54,6 +55,7 @@ export default function PortfolioHome() {
           <a href="#about">About</a>
           <a className="nav-contact" href="#contact">Let&apos;s talk <ArrowUpRight aria-hidden="true" /></a>
         </nav>
+        <DarkModeWire reducedMotion={reducedMotion} />
       </header>
 
       <main id="main-content">
