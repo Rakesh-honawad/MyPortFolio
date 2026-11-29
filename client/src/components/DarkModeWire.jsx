@@ -43,7 +43,7 @@ export default function DarkModeWire({ reducedMotion = false }) {
 
   return (
     <div className={`lamp-control${reducedMotion ? " reduced-motion" : ""}`}>
-      <span className="lamp-cord" style={{ height: `${24 + pullDistance}px` }} aria-hidden="true" />
+      <span className="lamp-cord" style={{ height: `${98 + pullDistance}px` }} aria-hidden="true" />
       <button
         className="lamp-pull"
         type="button"
