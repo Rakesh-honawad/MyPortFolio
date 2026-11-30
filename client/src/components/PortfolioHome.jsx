@@ -1,44 +1,11 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, FileText, MapPin } from "lucide-react";
-import { Link } from "react-router-dom";
 import { portfolio } from "../data/portfolio";
 import DarkModeWire from "./DarkModeWire";
-
-function ProjectCard({ project, index, reducedMotion }) {
-  return (
-    <motion.article
-      className={`work-card ${project.image ? "has-image" : "no-image"}`}
-      initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.45, delay: reducedMotion ? 0 : (index % 2) * 0.08, ease: "easeOut" }}
-    >
-      <a className="work-card-link" href={project.github} target="_blank" rel="noreferrer" aria-label={`View ${project.name} on GitHub`}>
-        <div className="work-image-wrap">
-          {project.image ? (
-            <img className="work-image" src={project.image} alt={`${project.name} project preview`} loading="lazy" />
-          ) : (
-            <div className="work-image-fallback" aria-hidden="true">
-              <span>{project.name.slice(0, 1)}</span>
-              <small>PROJECT NOTES</small>
-            </div>
-          )}
-          <span className="work-image-arrow" aria-hidden="true"><ArrowUpRight /></span>
-        </div>
-        <div className="work-copy">
-          <div className="work-title-line">
-            <h3>{project.name}</h3>
-            <ArrowUpRight className="work-title-arrow" aria-hidden="true" />
-          </div>
-          <p>{project.description}</p>
-          <ul className="work-tags" aria-label={`${project.name} technologies`}>
-            {project.technologies.slice(0, 4).map((technology) => <li key={technology}>{technology}</li>)}
-          </ul>
-        </div>
-      </a>
-    </motion.article>
-  );
-}
+import ProjectBook from "./ProjectBook";
+import StartupShowcase from "./StartupShowcase";
+import ToolsShowcase from "./ToolsShowcase";
+import CertificationsShowcase from "./CertificationsShowcase";
 
 export default function PortfolioHome() {
   const reducedMotion = useReducedMotion();
@@ -67,7 +34,7 @@ export default function PortfolioHome() {
             transition={{ duration: 0.65, ease: "easeOut" }}
           >
             <div className="intro-copy">
-              <p className="eyebrow"><span className="eyebrow-mark" /> SOFTWARE DEVELOPER · BENGALURU, INDIA</p>
+              <p className="eyebrow">SOFTWARE DEVELOPER · BENGALURU, INDIA</p>
               <h1 id="intro-title">Building useful things,<br /><em>with care.</em></h1>
               <p className="intro-description">I&apos;m Rakesh, a software developer based in Bengaluru. I enjoy making things that solve real problems and feel good to use.</p>
               <div className="intro-actions">
@@ -88,19 +55,14 @@ export default function PortfolioHome() {
           <div className="section-intro-row">
             <div>
               <p className="eyebrow">SELECTED WORK</p>
-              <h2 id="work-title">A little of what I&apos;ve been building.</h2>
+              <h2 id="work-title">A closer look at what I&apos;ve built.</h2>
             </div>
-            <p className="section-aside">Personal projects, experiments, and lessons along the way.</p>
+            <p className="section-aside">One project at a time. Flip through the work, images, and links.</p>
           </div>
-          <div className="work-grid">
-            {projects.map((project, index) => (
-              <ProjectCard key={project.name} project={project} index={index} reducedMotion={reducedMotion} />
-            ))}
-          </div>
-          <div className="archive-cta">
-            <span>Want to see more details?</span>
-            <Link to="/project">Visit the project archive <ArrowUpRight aria-hidden="true" /></Link>
-          </div>
+          <ProjectBook projects={projects} />
+          <StartupShowcase ideas={portfolio.featuredProjects.slice(0, 3)} />
+          <ToolsShowcase tools={portfolio.tools} />
+          <CertificationsShowcase certificates={portfolio.certifications} />
         </section>
 
         <section className="about-section" id="about" aria-labelledby="about-title">
@@ -131,6 +93,7 @@ export default function PortfolioHome() {
             <div className="footer-socials">
               <a href={profile.links.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight aria-hidden="true" /></a>
               <a href={profile.links.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight aria-hidden="true" /></a>
+              <a href={profile.links.leetcode} target="_blank" rel="noreferrer">LeetCode <ArrowUpRight aria-hidden="true" /></a>
               <a href={profile.links.instagram} target="_blank" rel="noreferrer">Instagram <ArrowUpRight aria-hidden="true" /></a>
             </div>
           </div>
