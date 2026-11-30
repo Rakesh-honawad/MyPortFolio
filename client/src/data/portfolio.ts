@@ -134,6 +134,7 @@ export const portfolio = {
       status: "EXPLORING",
     },
   ],
+  // Add each tool with a liveUrl to show its direct Live tool action.
   tools: [],
   // Add a deployment URL to show a Live site action; leave null to hide it.
   archiveProjects: [

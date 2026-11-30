@@ -1,9 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, X } from "lucide-react";
 
+const getToolLiveUrl = (tool) => {
+  const liveUrl = tool?.liveUrl ?? tool?.url;
+  return typeof liveUrl === "string" ? liveUrl.trim() : "";
+};
+
 export default function ToolsShowcase({ tools = [] }) {
   const [activeTool, setActiveTool] = useState(null);
   const dialogRef = useRef(null);
+  const activeLiveUrl = getToolLiveUrl(activeTool);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -34,24 +40,34 @@ export default function ToolsShowcase({ tools = [] }) {
 
       {tools.length ? (
         <div className="tools-list">
-          {tools.map((tool, index) => (
-            <article className="tool-row" key={tool.name}>
-              <button
-                className="tool-row-trigger"
-                type="button"
-                aria-haspopup="dialog"
-                aria-controls="tool-detail-dialog"
-                onClick={() => setActiveTool(tool)}
-              >
-                <span className="tool-row-index mono-label">{String(index + 1).padStart(2, "0")}</span>
-                <span className="tool-row-copy">
-                  <span className="tool-row-category mono-label">{tool.category || "TOOL"}</span>
-                  <span className="tool-row-name">{tool.name}</span>
-                </span>
-                <span className="tool-row-action">View details <ArrowUpRight aria-hidden="true" /></span>
-              </button>
-            </article>
-          ))}
+          {tools.map((tool, index) => {
+            const liveUrl = getToolLiveUrl(tool);
+            return (
+              <article className="tool-row" key={tool.name}>
+                <div className="tool-row-main">
+                  <button
+                    className="tool-row-trigger"
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-controls="tool-detail-dialog"
+                    onClick={() => setActiveTool(tool)}
+                  >
+                    <span className="tool-row-index mono-label">{String(index + 1).padStart(2, "0")}</span>
+                    <span className="tool-row-copy">
+                      <span className="tool-row-category mono-label">{tool.category || "TOOL"}</span>
+                      <span className="tool-row-name">{tool.name}</span>
+                    </span>
+                    <span className="tool-row-action">View details <ArrowUpRight aria-hidden="true" /></span>
+                  </button>
+                  {liveUrl ? (
+                    <a className="tool-row-live-link" href={liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${tool.name} live tool`}>
+                      Live tool <ArrowUpRight aria-hidden="true" />
+                    </a>
+                  ) : null}
+                </div>
+              </article>
+            );
+          })}
         </div>
       ) : (
         <div className="tools-list tools-list-empty" aria-label="Tool showcase templates">
@@ -105,9 +121,9 @@ export default function ToolsShowcase({ tools = [] }) {
                 {activeTool.tags.map((tag) => <li key={tag}>{tag}</li>)}
               </ul>
             ) : null}
-            {activeTool.url ? (
-              <a className="tool-dialog-link" href={activeTool.url} target="_blank" rel="noopener noreferrer">
-                Open tool <ArrowUpRight aria-hidden="true" />
+            {activeLiveUrl ? (
+              <a className="tool-dialog-link" href={activeLiveUrl} target="_blank" rel="noopener noreferrer">
+                Open live tool <ArrowUpRight aria-hidden="true" />
               </a>
             ) : null}
           </div>
