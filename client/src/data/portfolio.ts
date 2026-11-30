@@ -62,6 +62,7 @@ export const portfolio = {
     links: {
       github: "https://github.com/Rakesh-honawad",
       linkedin: "https://www.linkedin.com/in/rakesh-honawad/",
+      leetcode: "https://leetcode.com/u/iZD2EZzvWb",
       instagram: "https://instagram.com/raki_1432_",
     },
   },
@@ -82,7 +83,7 @@ export const portfolio = {
       details:
         "A compact applied-AI project presented as a focused product idea. Its guiding question: how can intelligence make one useful task feel more direct?",
       tags: ["AI", "PRODUCT"],
-      status: "FEATURED",
+      status: "EXPLORING",
     },
     {
       name: "AI Software Engineer",
@@ -90,7 +91,7 @@ export const portfolio = {
       details:
         "An AI software-engineering agent centered on bug fixing: inspect the context around a defect, identify a likely cause, and make a repair easier to review.",
       tags: ["AI", "AGENT", "BUG FIXING"],
-      status: "FEATURED",
+      status: "EXPLORING",
     },
     {
       name: "O2C Intelligence",
@@ -98,7 +99,7 @@ export const portfolio = {
       details:
         "An exploration of how an intelligence layer can make order-to-cash workflows easier to understand and act on.",
       tags: ["INTELLIGENCE", "O2C"],
-      status: "FEATURED",
+      status: "EXPLORING",
     },
     {
       name: "ProcureFlow AI",
@@ -106,7 +107,7 @@ export const portfolio = {
       details:
         "An exploration of AI-assisted procurement workflows, connecting a request to a clearer next step.",
       tags: ["AI", "PROCUREMENT"],
-      status: "FEATURED",
+      status: "EXPLORING",
     },
     {
       name: "MiniChat",
@@ -114,7 +115,7 @@ export const portfolio = {
       details:
         "An offline-first chat concept designed to keep communication available when a network connection is not.",
       tags: ["OFFLINE", "CHAT"],
-      status: "FEATURED",
+      status: "EXPLORING",
     },
     {
       name: "Real Weekend",
@@ -122,7 +123,7 @@ export const portfolio = {
       details:
         "A project about making room for real plans, places, and time away from the feed.",
       tags: ["PRODUCT"],
-      status: "FEATURED",
+      status: "EXPLORING",
     },
     {
       name: "Vantage",
@@ -130,9 +131,10 @@ export const portfolio = {
       details:
         "A project concept about turning a busy information space into one clearer point of view.",
       tags: ["SYSTEMS"],
-      status: "FEATURED",
+      status: "EXPLORING",
     },
   ],
+  tools: [],
   archiveProjects: [
     {
       name: "My-PortFolio",
