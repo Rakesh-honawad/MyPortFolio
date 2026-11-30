@@ -134,9 +134,9 @@ export const portfolio = {
       status: "EXPLORING",
     },
   ],
-  // Add each tool with a liveUrl to show its direct Live tool action.
+  // Add tools here; set liveUrl to enable the button or showLiveButton: false to hide it.
   tools: [],
-  // Add a deployment URL to show a Live site action; leave null to hide it.
+  // Add liveUrl to activate a button; set showLiveButton: false to remove it from a project.
   archiveProjects: [
     {
       name: "My-PortFolio",
@@ -151,6 +151,7 @@ export const portfolio = {
       ],
       description:
         "A fully responsive and interactive personal portfolio website designed to highlight my skills, projects, and experience. The site features a unique book-style project layout, draggable Read More panels, custom dark mode toggle with animation, and smooth transitions — all optimized for performance and mobile responsiveness. Built to reflect both design and development proficiency.",
+      showLiveButton: true,
       liveUrl: null,
       github: "https://github.com/Rakesh-honawad/Portfolio.git",
     },
@@ -160,6 +161,7 @@ export const portfolio = {
       technologies: ["Spring Boot", "MongoDB", "REST API", "Postman"],
       description:
         "A backend application that manages product inventory using CRUD operations. Features include adding, updating, deleting, and retrieving products, as well as managing stock levels and identifying low-stock items. Built using Spring Boot and MongoDB with clean, modular service and controller layers.",
+      showLiveButton: true,
       liveUrl: null,
       github: "https://github.com/Rakesh-honawad/Inventory-Management-System",
     },
@@ -169,6 +171,7 @@ export const portfolio = {
       technologies: ["Python", "OpenCV", "MediaPipe", "Gdrive"],
       description:
         "An AI-powered proctoring tool that records video only when multiple people are detected in the frame for over 3 seconds. This ensures intentional monitoring and reduces false alerts, enhancing exam security through smart computer vision.",
+      showLiveButton: true,
       liveUrl: null,
       github: "https://github.com/Rakesh-honawad/ProctorVisionAI",
     },
@@ -178,6 +181,7 @@ export const portfolio = {
       technologies: ["Node.js+Express.js", "React.js", "TenserFlow", "Jwt"],
       description:
         "An AI-powered web platform that enables secure online exams without human proctors. It supports real-time face monitoring, automatic cheating detection (like multiple faces, mobile phones, or absence of the user), and auto-submission of exams. Admins can track logs, scores, and manage exams efficiently.",
+      showLiveButton: true,
       liveUrl: null,
       github: "https://github.com/Rakesh-honawad/",
     },
@@ -187,6 +191,7 @@ export const portfolio = {
       technologies: ["In - progress"],
       description:
         "MystiGlyph is a custom keyboard prototype designed to type in a symbolic or encrypted language for private messaging. It allows users to communicate using visually encoded symbols, enhancing privacy. Future plans include integrating AI for dynamic encryption and automated decoding.",
+      showLiveButton: true,
       liveUrl: null,
       github: "https://github.com/Rakesh-honawad/MystiGlyph",
     },
@@ -196,6 +201,7 @@ export const portfolio = {
       technologies: ["Python", "PyPDF2", "Regex", "email.mime", "dotenv"],
       description:
         "A Python-based Email Automation Bot that reads recipient data from PDF files and sends customized emails to each person. Designed for bulk communication, it personalizes messages based on fields like name, email, and company. Ideal for marketing, HR, or academic use.",
+      showLiveButton: true,
       liveUrl: null,
       github: "https://github.com/Rakesh-honawad/Email-Bot",
     },
@@ -205,6 +211,7 @@ export const portfolio = {
       technologies: ["Go", "MySQL", "Gorilla Mux", "GORM"],
       description:
         "A backend service built using Go, Gorilla Mux, and GORM with MySQL integration. It supports full CRUD operations to manage book data via RESTful endpoints. Focused on performance, clean architecture, and efficient database handling.",
+      showLiveButton: true,
       liveUrl: null,
       github: "https://github.com/Rakesh-honawad/Book-store",
     },
