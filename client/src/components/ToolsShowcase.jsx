@@ -1,9 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, X } from "lucide-react";
 
+const getToolLiveUrl = (tool) => {
+  const liveUrl = tool?.liveUrl ?? tool?.url;
+  return typeof liveUrl === "string" ? liveUrl.trim() : "";
+};
+
 export default function ToolsShowcase({ tools = [] }) {
   const [activeTool, setActiveTool] = useState(null);
   const dialogRef = useRef(null);
+  const activeLiveUrl = getToolLiveUrl(activeTool);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -29,49 +35,68 @@ export default function ToolsShowcase({ tools = [] }) {
           <p className="eyebrow">BUILT TO BE USEFUL</p>
           <h3 id="tools-title">Tools for real work.</h3>
         </div>
-        <p>Tap a tool to read its details and open it.</p>
+        <p>Each tool has a live button. Add a URL to activate it.</p>
       </div>
 
       {tools.length ? (
         <div className="tools-list">
-          {tools.map((tool, index) => (
-            <article className="tool-row" key={tool.name}>
-              <button
-                className="tool-row-trigger"
-                type="button"
-                aria-haspopup="dialog"
-                aria-controls="tool-detail-dialog"
-                onClick={() => setActiveTool(tool)}
-              >
-                <span className="tool-row-index mono-label">{String(index + 1).padStart(2, "0")}</span>
-                <span className="tool-row-copy">
-                  <span className="tool-row-category mono-label">{tool.category || "TOOL"}</span>
-                  <span className="tool-row-name">{tool.name}</span>
-                </span>
-                <span className="tool-row-action">View details <ArrowUpRight aria-hidden="true" /></span>
-              </button>
-            </article>
-          ))}
+          {tools.map((tool, index) => {
+            const liveUrl = getToolLiveUrl(tool);
+            return (
+              <article className="tool-row" key={tool.name}>
+                <div className="tool-row-main">
+                  <button
+                    className="tool-row-trigger"
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-controls="tool-detail-dialog"
+                    onClick={() => setActiveTool(tool)}
+                  >
+                    <span className="tool-row-index mono-label">{String(index + 1).padStart(2, "0")}</span>
+                    <span className="tool-row-copy">
+                      <span className="tool-row-category mono-label">{tool.category || "TOOL"}</span>
+                      <span className="tool-row-name">{tool.name}</span>
+                    </span>
+                    <span className="tool-row-action">View details <ArrowUpRight aria-hidden="true" /></span>
+                  </button>
+                  {tool.showLiveButton === false ? null : liveUrl ? (
+                    <a className="tool-row-live-link" href={liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${tool.name} live tool`}>
+                      Live tool <ArrowUpRight aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <button className="tool-row-live-link tool-row-live-link-placeholder" type="button" disabled title="Add a liveUrl to enable this tool link">
+                      Live tool <ArrowUpRight aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
+              </article>
+            );
+          })}
         </div>
       ) : (
         <div className="tools-list tools-list-empty" aria-label="Tool showcase templates">
           {[1, 2, 3].map((slot) => (
             <article className="tool-row tool-row-placeholder" key={slot}>
-              <button
-                className="tool-row-trigger tool-row-trigger-placeholder"
-                type="button"
-                aria-haspopup="dialog"
-                aria-controls="tool-detail-dialog"
-                aria-label={`Preview tool template ${slot}`}
-                onClick={previewTemplate}
-              >
-                <span className="tool-row-index mono-label">{String(slot).padStart(2, "0")}</span>
-                <span className="tool-row-copy">
-                  <span className="tool-row-category mono-label">TOOL TEMPLATE</span>
-                  <span className="tool-row-name">Tool name</span>
-                </span>
-                <span className="tool-row-action">Tap for details <ArrowUpRight aria-hidden="true" /></span>
-              </button>
+              <div className="tool-row-main">
+                <button
+                  className="tool-row-trigger tool-row-trigger-placeholder"
+                  type="button"
+                  aria-haspopup="dialog"
+                  aria-controls="tool-detail-dialog"
+                  aria-label={`Preview tool template ${slot}`}
+                  onClick={previewTemplate}
+                >
+                  <span className="tool-row-index mono-label">{String(slot).padStart(2, "0")}</span>
+                  <span className="tool-row-copy">
+                    <span className="tool-row-category mono-label">TOOL TEMPLATE</span>
+                    <span className="tool-row-name">Tool name</span>
+                  </span>
+                  <span className="tool-row-action">Tap for details <ArrowUpRight aria-hidden="true" /></span>
+                </button>
+                <button className="tool-row-live-link tool-row-live-link-placeholder" type="button" disabled title="Add a liveUrl to enable this tool link">
+                  Live tool <ArrowUpRight aria-hidden="true" />
+                </button>
+              </div>
             </article>
           ))}
         </div>
@@ -105,11 +130,15 @@ export default function ToolsShowcase({ tools = [] }) {
                 {activeTool.tags.map((tag) => <li key={tag}>{tag}</li>)}
               </ul>
             ) : null}
-            {activeTool.url ? (
-              <a className="tool-dialog-link" href={activeTool.url} target="_blank" rel="noopener noreferrer">
-                Open tool <ArrowUpRight aria-hidden="true" />
+            {activeTool.showLiveButton === false ? null : activeLiveUrl ? (
+              <a className="tool-dialog-link" href={activeLiveUrl} target="_blank" rel="noopener noreferrer">
+                Open live tool <ArrowUpRight aria-hidden="true" />
               </a>
-            ) : null}
+            ) : (
+              <button className="tool-dialog-link tool-dialog-link-placeholder" type="button" disabled title="Add a liveUrl to enable this tool link">
+                Open live tool <ArrowUpRight aria-hidden="true" />
+              </button>
+            )}
           </div>
         ) : null}
       </dialog>
