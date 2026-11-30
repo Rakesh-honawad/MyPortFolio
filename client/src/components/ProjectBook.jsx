@@ -11,7 +11,7 @@ export default function ProjectBook({ projects }) {
   const reducedMotion = useReducedMotion();
   const project = projects[activeProject];
   const images = project.images?.length ? project.images : project.image ? [project.image] : [];
-  const liveUrl = project.liveUrl || project.live;
+  const liveUrl = typeof project.liveUrl === "string" ? project.liveUrl.trim() : "";
   const loomUrl = project.loomUrl || project.loom;
   const featureList = project.features?.length ? project.features : project.technologies ?? [];
   const extraLinks = (project.links ?? []).filter((link) => link.url || link.href);
@@ -89,8 +89,8 @@ export default function ProjectBook({ projects }) {
             </ul>
             <div className="project-actions" aria-label={`${project.name} links`}>
               {liveUrl ? (
-                <a className="project-action project-action-primary" href={liveUrl} target="_blank" rel="noreferrer">
-                  Live project <ArrowUpRight aria-hidden="true" />
+                <a className="project-action project-action-primary" href={liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.name} live site`}>
+                  Live site <ArrowUpRight aria-hidden="true" />
                 </a>
               ) : null}
               {project.github ? (

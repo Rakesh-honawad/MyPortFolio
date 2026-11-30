@@ -31,9 +31,18 @@ export default function ProjectArchive() {
               <ul className="archive-tags mono-label">
                 {project.technologies.map((tech) => <li key={tech}>{tech}</li>)}
               </ul>
-              <a href={project.github} target="_blank" rel="noreferrer" className="archive-repo mono-label">
-                OPEN REPOSITORY <ArrowUpRight aria-hidden="true" />
-              </a>
+              <div className="archive-project-actions">
+                {project.liveUrl?.trim() ? (
+                  <a href={project.liveUrl.trim()} target="_blank" rel="noopener noreferrer" className="archive-repo archive-live-link mono-label">
+                    OPEN LIVE SITE <ArrowUpRight aria-hidden="true" />
+                  </a>
+                ) : null}
+                {project.github ? (
+                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="archive-repo mono-label">
+                    OPEN REPOSITORY <ArrowUpRight aria-hidden="true" />
+                  </a>
+                ) : null}
+              </div>
             </div>
             {project.image ? (
               <figure className="archive-image-frame">

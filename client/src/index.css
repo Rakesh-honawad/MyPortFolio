@@ -253,8 +253,13 @@ img { display: block; max-width: 100%; }
 .archive-project-copy > p { color: var(--color-muted); font-size: 13px; }
 .archive-tags { display: flex; flex-wrap: wrap; gap: 7px; padding: 0; list-style: none; color: var(--color-forest); font-size: 11px; }
 .archive-tags li { padding: 3px 8px; border-radius: 999px; background: var(--color-sage); }
-.archive-repo { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; color: var(--color-forest); font-size: 11px; font-weight: 700; }
-.archive-repo svg { width: 15px; height: 15px; }
+  .archive-repo { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; color: var(--color-forest); font-size: 11px; font-weight: 700; }
+  .archive-project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 12px; }
+  .archive-project-actions .archive-repo { margin-top: 0; }
+  .archive-project-actions .archive-live-link { min-height: 38px; padding: 0 13px; border: 1px solid var(--color-forest); border-radius: 999px; background: var(--color-forest); color: var(--color-surface); }
+  .archive-project-actions .archive-live-link:hover { border-color: var(--color-ink); background: var(--color-ink); color: var(--color-surface); }
+  .archive-project-actions a:focus-visible { outline: 2px solid var(--color-forest); outline-offset: 3px; }
+  .archive-repo svg { width: 15px; height: 15px; }
 .archive-image-frame { margin: 0; }
 .archive-image-frame img { width: 100%; aspect-ratio: 1.5; object-fit: cover; border-radius: 4px; }
 .archive-image-frame figcaption { margin-top: 7px; color: var(--color-muted); font-size: 9px; }
