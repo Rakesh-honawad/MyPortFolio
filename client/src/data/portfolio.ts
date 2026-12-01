@@ -88,59 +88,19 @@ export const portfolio = {
   featuredProjects: [
     {
       name: "MiniAI",
-      summary: "A compact AI project, focused on one clear interaction.",
+      summary: "An early-stage AI product concept, currently being built.",
       details:
-        "A compact applied-AI project presented as a focused product idea. Its guiding question: how can intelligence make one useful task feel more direct?",
-      tags: ["AI", "PRODUCT"],
-      status: "EXPLORING",
-    },
-    {
-      name: "AI Software Engineer",
-      summary: "A bug-fixing agent designed to help investigate and repair code issues.",
-      details:
-        "An AI software-engineering agent centered on bug fixing: inspect the context around a defect, identify a likely cause, and make a repair easier to review.",
-      tags: ["AI", "AGENT", "BUG FIXING"],
-      status: "EXPLORING",
-    },
-    {
-      name: "O2C Intelligence",
-      summary: "An intelligence layer for order-to-cash workflows.",
-      details:
-        "An exploration of how an intelligence layer can make order-to-cash workflows easier to understand and act on.",
-      tags: ["INTELLIGENCE", "O2C"],
-      status: "EXPLORING",
-    },
-    {
-      name: "ProcureFlow AI",
-      summary: "AI-assisted workflows for the procurement process.",
-      details:
-        "An exploration of AI-assisted procurement workflows, connecting a request to a clearer next step.",
-      tags: ["AI", "PROCUREMENT"],
-      status: "EXPLORING",
+        "This is a work-in-progress demo placeholder for MiniAI. The product is still under development and is not live yet; details will be updated as the idea takes shape.",
+      tags: ["AI", "IN DEVELOPMENT"],
+      status: "BUILDING · NOT LIVE",
     },
     {
       name: "MiniChat",
-      summary: "An offline chat experience designed to work without a network.",
+      summary: "An offline-first chat concept, currently being built.",
       details:
-        "An offline-first chat concept designed to keep communication available when a network connection is not.",
-      tags: ["OFFLINE", "CHAT"],
-      status: "EXPLORING",
-    },
-    {
-      name: "Real Weekend",
-      summary: "A product concept for getting from weekend ideas to real plans.",
-      details:
-        "A project about making room for real plans, places, and time away from the feed.",
-      tags: ["PRODUCT"],
-      status: "EXPLORING",
-    },
-    {
-      name: "Vantage",
-      summary: "A focused view into the signals that matter.",
-      details:
-        "A project concept about turning a busy information space into one clearer point of view.",
-      tags: ["SYSTEMS"],
-      status: "EXPLORING",
+        "This is a work-in-progress demo placeholder for MiniChat, exploring chat that remains useful without a network connection. The product is still under development and is not live yet; details will be updated as it takes shape.",
+      tags: ["OFFLINE-FIRST", "CHAT"],
+      status: "BUILDING · NOT LIVE",
     },
   ],
   // Add tools here; set liveUrl to enable the button or showLiveButton: false to hide it.
