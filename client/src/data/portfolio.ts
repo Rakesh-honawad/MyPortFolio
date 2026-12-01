@@ -13,6 +13,13 @@ import emergingTechCertificate from "../assets/ibm_edunet.webp";
 import quizCertificate from "../assets/quiz.webp";
 import iotCertificate from "../assets/sgc.webp";
 import railwayCertificate from "../assets/swr.webp";
+import portfolioImage from "../assets/port.webp";
+import inventoryImage from "../assets/project-inventory-management.png";
+import procterVisionImage from "../assets/procterVisionAI.webp";
+import examProctoringImage from "../assets/exam.webp";
+import mystiGlyphImage from "../assets/keyboard.webp";
+import emailBotImage from "../assets/emailbot.webp";
+import bookstoreImage from "../assets/bookstore.webp";
 import resume from "../assets/Rakesh_Honawad_resume.pdf";
 
 export const portfolio = {
@@ -150,25 +157,31 @@ export const portfolio = {
       github: "https://github.com/Rakesh-honawad/AI-Software-Engineer",
     },
     {
-      name: "Rocky Travel",
-      image: rockyTravelImage,
-      technologies: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Vercel"],
-      features: ["Holiday packages and itineraries", "Versioned package publishing", "Travel articles", "Role-based staff workspace", "Traveller enquiry management"],
+      name: "ProcureFlow AI",
+      image: procureFlowImage,
+      technologies: ["React", "TypeScript", "Node.js", "Express", "Gemini", "SendGrid"],
+      features: ["Natural-language RFP drafting", "Structured requirements and line items", "Vendor management and email distribution", "AI proposal parsing", "Side-by-side comparison"],
       description:
-        "A full-stack travel website and staff workspace for Kerala and South India holidays. Travellers can browse packages, itineraries, articles, and submit trip enquiries; staff work in role-specific tools for package publishing, blog content, and enquiry follow-up. Optional AI helps staff draft or organize information, but its suggestions remain reviewable.",
-      liveUrl: "https://touroperatorswebsite.vercel.app/packages",
-      github: "https://github.com/Rakesh-honawad/vantage",
-      links: [{ label: "Staff workspace login", url: "https://touroperatorswebsite.vercel.app/login" }],
+        "An RFP and vendor-proposal workflow: describe a purchasing need, review an AI-structured request, select vendors, and compare parsed proposals with AI-assisted insights. The README documents simulated vendor responses for the demo; automatic inbound replies require additional email-domain configuration. The current backend uses an in-memory store, so this is best presented as a workflow prototype rather than a persistent production service.",
+      github: "https://github.com/Rakesh-honawad/ProcureFlow-AI",
     },
     {
-      name: "Real Weekend",
-      image: realWeekendImage,
-      technologies: ["Next.js", "TypeScript", "Cloudflare Pages", "D1", "Open-Meteo"],
-      features: ["Place-first weekend planning", "Recent, dated traveller photos", "Time-aware spot planner", "Weather and Plan B suggestions", "Rating and photo moderation"],
+      name: "IT Admin Agent",
+      image: itAdminAgentImage,
+      technologies: ["Python", "FastAPI", "browser-use", "Playwright", "Groq", "SQLite"],
+      features: ["Natural-language IT tasks", "User onboarding and license assignment", "Session revocation and MFA reset", "Domain and step-count guardrails", "Per-step audit logs and screenshots"],
       description:
-        "A weekend-trip planning companion that helps people decide what a destination is like before they go. Place ratings, recent dated photos, local updates, services, a five-day forecast, and a half-day-to-two-day planner bring the research together; a Plan B helps when weather or crowds change. The public demo uses clearly identified sample destination content and accepts traveller contributions.",
-      liveUrl: "https://real-weekend.pages.dev",
-      github: "https://github.com/Rakesh-honawad/real-weekend-redesign",
+        "A browser-based agent demo that turns an IT request into visible actions in a web admin panel, such as onboarding a user, assigning a license, or locking down an account. It uses browser-use with Playwright rather than direct application APIs, and constrains runs with an allowed-domain policy, step and time limits, and confirmation for sensitive actions. Each run records an audit report and screenshots.",
+      github: "https://github.com/Rakesh-honawad/IT-admin-panel-",
+    },
+    {
+      name: "Loan Eligibility Engine",
+      image: loanEngineImage,
+      technologies: ["Python", "AWS Lambda", "Amazon S3", "PostgreSQL / RDS", "n8n", "Docker"],
+      features: ["CSV application intake", "Event-triggered validation and processing", "Eligibility and loan-product matching", "Applicant notifications", "Private-network AWS architecture"],
+      description:
+        "An event-driven backend pipeline for bulk loan applications. A CSV uploaded to S3 triggers a Lambda that validates and stores applicant data in PostgreSQL; n8n workflows evaluate eligibility, match loan products, and trigger notifications. The repository focuses on the serverless and networking architecture rather than a public interactive frontend, so GitHub is the available project link.",
+      github: "https://github.com/Rakesh-honawad/loan-eligibility-engine",
     },
     {
       name: "O2C Intelligence",
@@ -181,6 +194,24 @@ export const portfolio = {
       github: "https://github.com/Rakesh-honawad/Graph-Based-Data-Modeling-and-Query-System",
     },
     {
+      name: "Online Exam Proctoring System",
+      image: examProctoringImage,
+      technologies: ["Node.js", "Express", "React", "TensorFlow", "JWT"],
+      description:
+        "An online examination platform with real-time face monitoring and automatic detection of potential issues such as multiple faces, mobile phones, or the test taker leaving the frame. It can submit exams automatically and provides administrators with exam, score, and activity-log management.",
+    },
+    {
+      name: "Rocky Travel",
+      image: rockyTravelImage,
+      technologies: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Vercel"],
+      features: ["Holiday packages and itineraries", "Versioned package publishing", "Travel articles", "Role-based staff workspace", "Traveller enquiry management"],
+      description:
+        "A full-stack travel website and staff workspace for Kerala and South India holidays. Travellers can browse packages, itineraries, articles, and submit trip enquiries; staff work in role-specific tools for package publishing, blog content, and enquiry follow-up. Optional AI helps staff draft or organize information, but its suggestions remain reviewable.",
+      liveUrl: "https://touroperatorswebsite.vercel.app/packages",
+      github: "https://github.com/Rakesh-honawad/vantage",
+      links: [{ label: "Staff workspace login", url: "https://touroperatorswebsite.vercel.app/login" }],
+    },
+    {
       name: "Sweet Shop",
       image: sweetShopImage,
       technologies: ["Java 17", "Spring Boot", "React", "TypeScript", "MongoDB", "JWT"],
@@ -191,31 +222,62 @@ export const portfolio = {
       github: "https://github.com/Rakesh-honawad/Sweet-Shop-Management-System",
     },
     {
-      name: "IT Admin Agent",
-      image: itAdminAgentImage,
-      technologies: ["Python", "FastAPI", "browser-use", "Playwright", "Groq", "SQLite"],
-      features: ["Natural-language IT tasks", "User onboarding and license assignment", "Session revocation and MFA reset", "Domain and step-count guardrails", "Per-step audit logs and screenshots"],
+      name: "Real Weekend",
+      image: realWeekendImage,
+      technologies: ["Next.js", "TypeScript", "Cloudflare Pages", "D1", "Open-Meteo"],
+      features: ["Place-first weekend planning", "Recent, dated traveller photos", "Time-aware spot planner", "Weather and Plan B suggestions", "Rating and photo moderation"],
       description:
-        "A browser-based agent demo that turns an IT request into visible actions in a web admin panel, such as onboarding a user, assigning a license, or locking down an account. It uses browser-use with Playwright rather than direct application APIs, and constrains runs with an allowed-domain policy, step and time limits, and confirmation for sensitive actions. Each run records an audit report and screenshots.",
-      github: "https://github.com/Rakesh-honawad/IT-admin-panel-",
+        "A weekend-trip planning companion that helps people decide what a destination is like before they go. Place ratings, recent dated photos, local updates, services, a five-day forecast, and a half-day-to-two-day planner bring the research together; a Plan B helps when weather or crowds change. The public demo uses clearly identified sample destination content and accepts traveller contributions.",
+      liveUrl: "https://real-weekend.pages.dev",
+      github: "https://github.com/Rakesh-honawad/real-weekend-redesign",
     },
     {
-      name: "ProcureFlow AI",
-      image: procureFlowImage,
-      technologies: ["React", "TypeScript", "Node.js", "Express", "Gemini", "SendGrid"],
-      features: ["Natural-language RFP drafting", "Structured requirements and line items", "Vendor management and email distribution", "AI proposal parsing", "Side-by-side comparison"],
+      name: "ProcterVisionAI",
+      image: procterVisionImage,
+      technologies: ["Python", "OpenCV", "MediaPipe", "Google Drive"],
       description:
-        "An RFP and vendor-proposal workflow: describe a purchasing need, review an AI-structured request, select vendors, and compare parsed proposals with AI-assisted insights. The README documents simulated vendor responses for the demo; automatic inbound replies require additional email-domain configuration. The current backend uses an in-memory store, so this is best presented as a workflow prototype rather than a persistent production service.",
-      github: "https://github.com/Rakesh-honawad/ProcureFlow-AI",
+        "A computer-vision proctoring tool that records video only after multiple people remain in frame for more than three seconds. The threshold-based trigger is intended to reduce false alerts while supporting exam monitoring.",
+      github: "https://github.com/Rakesh-honawad/ProctorVisionAI",
     },
     {
-      name: "Loan Eligibility Engine",
-      image: loanEngineImage,
-      technologies: ["Python", "AWS Lambda", "Amazon S3", "PostgreSQL / RDS", "n8n", "Docker"],
-      features: ["CSV application intake", "Event-triggered validation and processing", "Eligibility and loan-product matching", "Applicant notifications", "Private-network AWS architecture"],
+      name: "Inventory Management System",
+      image: inventoryImage,
+      technologies: ["Spring Boot", "MongoDB", "REST API", "Postman"],
       description:
-        "An event-driven backend pipeline for bulk loan applications. A CSV uploaded to S3 triggers a Lambda that validates and stores applicant data in PostgreSQL; n8n workflows evaluate eligibility, match loan products, and trigger notifications. The repository focuses on the serverless and networking architecture rather than a public interactive frontend, so GitHub is the available project link.",
-      github: "https://github.com/Rakesh-honawad/loan-eligibility-engine",
+        "A Spring Boot backend for managing product inventory through RESTful CRUD operations. It supports adding, updating, deleting, and retrieving products, tracking stock levels, and identifying low-stock items, with modular service and controller layers.",
+      github: "https://github.com/Rakesh-honawad/Inventory-Management-System",
+    },
+    {
+      name: "Bookstore Management",
+      image: bookstoreImage,
+      technologies: ["Go", "MySQL", "Gorilla Mux", "GORM"],
+      description:
+        "A Go backend service for managing bookstore records through RESTful CRUD endpoints. It connects Gorilla Mux and GORM to MySQL, with a focus on clean service structure and reliable book-data operations.",
+      github: "https://github.com/Rakesh-honawad/Book-store",
+    },
+    {
+      name: "Email-Bot",
+      image: emailBotImage,
+      technologies: ["Python", "PyPDF2", "Regex", "email.mime", "python-dotenv"],
+      description:
+        "A Python email automation tool that reads recipient details from PDF files and sends personalized messages in bulk. It extracts fields such as name, email, and company to prepare customized outreach for academic, HR, or marketing use.",
+      github: "https://github.com/Rakesh-honawad/Email-Bot",
+    },
+    {
+      name: "My-PortFolio",
+      image: portfolioImage,
+      technologies: ["React", "Tailwind CSS", "Vite", "Framer Motion"],
+      description:
+        "A responsive personal portfolio built to present my skills, experience, and projects. The original version used a book-style project browser, draggable detail panels, animated dark mode, and page transitions.",
+      github: "https://github.com/Rakesh-honawad/Portfolio.git",
+    },
+    {
+      name: "MystiGlyph",
+      image: mystiGlyphImage,
+      technologies: ["Keyboard prototype", "Symbol encoding", "In progress"],
+      description:
+        "A custom keyboard prototype for composing messages in a symbolic or encoded language. The concept explores visually distinct private messaging, with AI-assisted encoding and decoding as a future direction.",
+      github: "https://github.com/Rakesh-honawad/MystiGlyph",
     },
   ],
   skillLayers: [
