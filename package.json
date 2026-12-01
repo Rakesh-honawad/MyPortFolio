@@ -2,6 +2,7 @@
     "name": "my-fullstack-project",
     "private": true,
     "scripts": {
+        "predev": "npm install --prefix client",
         "dev": "npm run dev --prefix client"
     },
     "devDependencies": {
