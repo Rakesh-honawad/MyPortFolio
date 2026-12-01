@@ -157,14 +157,13 @@ export const portfolio = {
       github: "https://github.com/Rakesh-honawad/AI-Software-Engineer",
     },
     {
-      name: "O2C Intelligence",
-      image: o2cIntelligenceImage,
-      technologies: ["React", "D3.js", "FastAPI", "Python", "SQLite", "Gemini / Groq"],
-      features: ["Graph from 19 SAP entity types", "Interactive order-to-cash visualization", "Natural-language questions translated to SQL", "SQL and result transparency", "Query guardrails and node highlighting"],
+      name: "ProcureFlow AI",
+      image: procureFlowImage,
+      technologies: ["React", "TypeScript", "Node.js", "Express", "Gemini", "SendGrid"],
+      features: ["Natural-language RFP drafting", "Structured requirements and line items", "Vendor management and email distribution", "AI proposal parsing", "Side-by-side comparison"],
       description:
-        "A graph-based system for exploring SAP Order-to-Cash data across orders, deliveries, invoices, payments, and accounting. It loads 19 entity types into a connected graph, visualizes relationships, and answers natural-language questions using generated read-only SQL against the underlying data—showing the query and results while highlighting relevant nodes. The live demo is best viewed on desktop; the project README notes that the site is not yet responsive.",
-      liveUrl: "https://graph-based-data-modeling-and-query-sandy.vercel.app",
-      github: "https://github.com/Rakesh-honawad/Graph-Based-Data-Modeling-and-Query-System",
+        "An RFP and vendor-proposal workflow: describe a purchasing need, review an AI-structured request, select vendors, and compare parsed proposals with AI-assisted insights. The README documents simulated vendor responses for the demo; automatic inbound replies require additional email-domain configuration. The current backend uses an in-memory store, so this is best presented as a workflow prototype rather than a persistent production service.",
+      github: "https://github.com/Rakesh-honawad/ProcureFlow-AI",
     },
     {
       name: "IT Admin Agent",
@@ -176,13 +175,6 @@ export const portfolio = {
       github: "https://github.com/Rakesh-honawad/IT-admin-panel-",
     },
     {
-      name: "Online Exam Proctoring System",
-      image: examProctoringImage,
-      technologies: ["Node.js", "Express", "React", "TensorFlow", "JWT"],
-      description:
-        "An online examination platform with real-time face monitoring and automatic detection of potential issues such as multiple faces, mobile phones, or the test taker leaving the frame. It can submit exams automatically and provides administrators with exam, score, and activity-log management.",
-    },
-    {
       name: "Loan Eligibility Engine",
       image: loanEngineImage,
       technologies: ["Python", "AWS Lambda", "Amazon S3", "PostgreSQL / RDS", "n8n", "Docker"],
@@ -190,6 +182,23 @@ export const portfolio = {
       description:
         "An event-driven backend pipeline for bulk loan applications. A CSV uploaded to S3 triggers a Lambda that validates and stores applicant data in PostgreSQL; n8n workflows evaluate eligibility, match loan products, and trigger notifications. The repository focuses on the serverless and networking architecture rather than a public interactive frontend, so GitHub is the available project link.",
       github: "https://github.com/Rakesh-honawad/loan-eligibility-engine",
+    },
+    {
+      name: "O2C Intelligence",
+      image: o2cIntelligenceImage,
+      technologies: ["React", "D3.js", "FastAPI", "Python", "SQLite", "Gemini / Groq"],
+      features: ["Graph from 19 SAP entity types", "Interactive order-to-cash visualization", "Natural-language questions translated to SQL", "SQL and result transparency", "Query guardrails and node highlighting"],
+      description:
+        "A graph-based system for exploring SAP Order-to-Cash data across orders, deliveries, invoices, payments, and accounting. It loads 19 entity types into a connected graph, visualizes relationships, and answers natural-language questions using generated read-only SQL against the underlying data—showing the query and results while highlighting relevant nodes. The live demo is best viewed on desktop; the project README notes that the site is not yet responsive.",
+      liveUrl: "https://graph-based-data-modeling-and-query-sandy.vercel.app",
+      github: "https://github.com/Rakesh-honawad/Graph-Based-Data-Modeling-and-Query-System",
+    },
+    {
+      name: "Online Exam Proctoring System",
+      image: examProctoringImage,
+      technologies: ["Node.js", "Express", "React", "TensorFlow", "JWT"],
+      description:
+        "An online examination platform with real-time face monitoring and automatic detection of potential issues such as multiple faces, mobile phones, or the test taker leaving the frame. It can submit exams automatically and provides administrators with exam, score, and activity-log management.",
     },
     {
       name: "Rocky Travel",
@@ -211,15 +220,6 @@ export const portfolio = {
         "A full-stack e-commerce platform for traditional Indian sweets. Customers can browse and filter products, manage a cart, place orders, and track order status; administrators manage products, stock, users, and fulfilment. The project pairs a React/TypeScript storefront with a Spring Boot API, MongoDB storage, and JWT-based role access.",
       liveUrl: "https://sweet-shop-management-system-khaki.vercel.app",
       github: "https://github.com/Rakesh-honawad/Sweet-Shop-Management-System",
-    },
-    {
-      name: "ProcureFlow AI",
-      image: procureFlowImage,
-      technologies: ["React", "TypeScript", "Node.js", "Express", "Gemini", "SendGrid"],
-      features: ["Natural-language RFP drafting", "Structured requirements and line items", "Vendor management and email distribution", "AI proposal parsing", "Side-by-side comparison"],
-      description:
-        "An RFP and vendor-proposal workflow: describe a purchasing need, review an AI-structured request, select vendors, and compare parsed proposals with AI-assisted insights. The README documents simulated vendor responses for the demo; automatic inbound replies require additional email-domain configuration. The current backend uses an in-memory store, so this is best presented as a workflow prototype rather than a persistent production service.",
-      github: "https://github.com/Rakesh-honawad/ProcureFlow-AI",
     },
     {
       name: "Real Weekend",
