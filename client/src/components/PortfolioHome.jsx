@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUpRight, FileText, MapPin } from "lucide-react";
 import { portfolio } from "../data/portfolio";
 import DarkModeWire from "./DarkModeWire";
 import ProjectBook from "./ProjectBook";
+import StartupShowcase from "./StartupShowcase";
 import ToolsShowcase from "./ToolsShowcase";
 import CertificationsShowcase from "./CertificationsShowcase";
 
@@ -59,6 +60,7 @@ export default function PortfolioHome() {
             <p className="section-aside">Ranked by engineering depth, product maturity, and verification evidence. Open each project for its explanation, stack, and links.</p>
           </div>
           <ProjectBook projects={projects} />
+          <StartupShowcase ideas={portfolio.featuredProjects} />
           <ToolsShowcase tools={portfolio.tools} />
           <CertificationsShowcase certificates={portfolio.certifications} />
         </section>

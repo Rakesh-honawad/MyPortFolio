@@ -7,7 +7,7 @@ function StartupCard({ idea, index }) {
   return (
     <article className={`startup-card ${isOpen ? "is-open" : ""}`}>
       <div className="startup-card-top">
-        <span className="startup-number mono-label">CONCEPT / {String(index + 1).padStart(2, "0")}</span>
+        <span className="startup-number mono-label">BUILD / {String(index + 1).padStart(2, "0")}</span>
         <span className="startup-status">{idea.status || "IN PROGRESS"}</span>
       </div>
       <div className="startup-card-main">
@@ -40,15 +40,15 @@ export default function StartupShowcase({ ideas }) {
     <section className="startup-section" aria-labelledby="startup-title">
       <div className="showcase-heading startup-heading">
         <div>
-          <p className="eyebrow">STARTUP IDEAS</p>
-          <h3 id="startup-title">A few things taking shape.</h3>
+          <p className="eyebrow">STARTUP · IN DEVELOPMENT</p>
+          <h3 id="startup-title">Things we&apos;re building.</h3>
         </div>
-        <p>Early concepts, shared selectively while they grow into useful products.</p>
+        <p>MiniAI and MiniChat are works in progress, not live products yet. These demo notes are placeholders and will evolve as development continues.</p>
       </div>
       <div className="startup-grid">
         {ideas.map((idea, index) => <StartupCard key={idea.name} idea={idea} index={index} />)}
       </div>
-      <p className="showcase-footnote"><span /> More ideas are still on the drawing board.</p>
+      <p className="showcase-footnote"><span /> Early demos only · No live product links yet.</p>
     </section>
   );
 }
