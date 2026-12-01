@@ -13,6 +13,13 @@ import emergingTechCertificate from "../assets/ibm_edunet.webp";
 import quizCertificate from "../assets/quiz.webp";
 import iotCertificate from "../assets/sgc.webp";
 import railwayCertificate from "../assets/swr.webp";
+import portfolioImage from "../assets/port.webp";
+import inventoryImage from "../assets/project-inventory-management.png";
+import procterVisionImage from "../assets/procterVisionAI.webp";
+import examProctoringImage from "../assets/exam.webp";
+import mystiGlyphImage from "../assets/keyboard.webp";
+import emailBotImage from "../assets/emailbot.webp";
+import bookstoreImage from "../assets/bookstore.webp";
 import resume from "../assets/Rakesh_Honawad_resume.pdf";
 
 export const portfolio = {
@@ -216,6 +223,61 @@ export const portfolio = {
       description:
         "An event-driven backend pipeline for bulk loan applications. A CSV uploaded to S3 triggers a Lambda that validates and stores applicant data in PostgreSQL; n8n workflows evaluate eligibility, match loan products, and trigger notifications. The repository focuses on the serverless and networking architecture rather than a public interactive frontend, so GitHub is the available project link.",
       github: "https://github.com/Rakesh-honawad/loan-eligibility-engine",
+    },
+    {
+      name: "My-PortFolio",
+      image: portfolioImage,
+      technologies: ["React", "Tailwind CSS", "Vite", "Framer Motion"],
+      description:
+        "A responsive personal portfolio built to present my skills, experience, and projects. The original version used a book-style project browser, draggable detail panels, animated dark mode, and page transitions.",
+      github: "https://github.com/Rakesh-honawad/Portfolio.git",
+    },
+    {
+      name: "Inventory Management System",
+      image: inventoryImage,
+      technologies: ["Spring Boot", "MongoDB", "REST API", "Postman"],
+      description:
+        "A Spring Boot backend for managing product inventory through RESTful CRUD operations. It supports adding, updating, deleting, and retrieving products, tracking stock levels, and identifying low-stock items, with modular service and controller layers.",
+      github: "https://github.com/Rakesh-honawad/Inventory-Management-System",
+    },
+    {
+      name: "ProcterVisionAI",
+      image: procterVisionImage,
+      technologies: ["Python", "OpenCV", "MediaPipe", "Google Drive"],
+      description:
+        "A computer-vision proctoring tool that records video only after multiple people remain in frame for more than three seconds. The threshold-based trigger is intended to reduce false alerts while supporting exam monitoring.",
+      github: "https://github.com/Rakesh-honawad/ProctorVisionAI",
+    },
+    {
+      name: "Online Exam Proctoring System",
+      image: examProctoringImage,
+      technologies: ["Node.js", "Express", "React", "TensorFlow", "JWT"],
+      description:
+        "An online examination platform with real-time face monitoring and automatic detection of potential issues such as multiple faces, mobile phones, or the test taker leaving the frame. It can submit exams automatically and provides administrators with exam, score, and activity-log management.",
+    },
+    {
+      name: "MystiGlyph",
+      image: mystiGlyphImage,
+      technologies: ["Keyboard prototype", "Symbol encoding", "In progress"],
+      description:
+        "A custom keyboard prototype for composing messages in a symbolic or encoded language. The concept explores visually distinct private messaging, with AI-assisted encoding and decoding as a future direction.",
+      github: "https://github.com/Rakesh-honawad/MystiGlyph",
+    },
+    {
+      name: "Email-Bot",
+      image: emailBotImage,
+      technologies: ["Python", "PyPDF2", "Regex", "email.mime", "python-dotenv"],
+      description:
+        "A Python email automation tool that reads recipient details from PDF files and sends personalized messages in bulk. It extracts fields such as name, email, and company to prepare customized outreach for academic, HR, or marketing use.",
+      github: "https://github.com/Rakesh-honawad/Email-Bot",
+    },
+    {
+      name: "Bookstore Management",
+      image: bookstoreImage,
+      technologies: ["Go", "MySQL", "Gorilla Mux", "GORM"],
+      description:
+        "A Go backend service for managing bookstore records through RESTful CRUD endpoints. It connects Gorilla Mux and GORM to MySQL, with a focus on clean service structure and reliable book-data operations.",
+      github: "https://github.com/Rakesh-honawad/Book-store",
     },
   ],
   skillLayers: [
