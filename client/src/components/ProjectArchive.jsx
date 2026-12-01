@@ -10,20 +10,20 @@ export default function ProjectArchive() {
         <Link className="archive-back mono-label" to="/">
           <ArrowLeft aria-hidden="true" /> BACK TO SIGNAL
         </Link>
-        <span className="mono-label archive-count">ARCHIVE / 07 ENTRIES</span>
+        <span className="mono-label archive-count">PROJECTS / {String(portfolio.archiveProjects.length).padStart(2, "0")} ENTRIES</span>
         <DarkModeWire />
       </div>
       <header className="archive-heading content-width">
-        <p className="mono-label">LEGACY SERVICES · COMPLETE PROJECT NOTES</p>
-        <h1>Built, learned, repeated.</h1>
-        <p>Earlier projects, descriptions, technologies, and repository links from the original portfolio.</p>
+        <p className="mono-label">SELECTED WORK · RANKED PROJECT NOTES</p>
+        <h1>Built to solve real problems.</h1>
+        <p>Projects are ordered by engineering depth, product maturity, and verification evidence. Each entry explains what it does and links to its live site when available and its source repository.</p>
       </header>
       <ol className="archive-projects content-width">
         {portfolio.archiveProjects.map((project, index) => (
           <li className={`archive-project ${project.image ? "" : "without-image"}`} key={project.name}>
             <div className="archive-project-meta mono-label">
               <span>{String(index + 1).padStart(2, "0")}</span>
-              <span>ARCHIVED BUILD</span>
+              <span>RANKED PROJECT</span>
             </div>
             <div className="archive-project-copy">
               <h2>{project.name}</h2>
@@ -32,15 +32,11 @@ export default function ProjectArchive() {
                 {project.technologies.map((tech) => <li key={tech}>{tech}</li>)}
               </ul>
               <div className="archive-project-actions">
-                {project.showLiveButton === false ? null : project.liveUrl?.trim() ? (
+                {project.showLiveButton !== false && project.liveUrl?.trim() ? (
                   <a href={project.liveUrl.trim()} target="_blank" rel="noopener noreferrer" className="archive-repo archive-live-link mono-label">
                     OPEN LIVE SITE <ArrowUpRight aria-hidden="true" />
                   </a>
-                ) : (
-                  <button type="button" disabled title="Add a liveUrl in portfolio.ts to enable this link" className="archive-repo archive-live-link archive-live-link-placeholder mono-label">
-                    LIVE SITE <ArrowUpRight aria-hidden="true" />
-                  </button>
-                )}
+                ) : null}
                 {project.github ? (
                   <a href={project.github} target="_blank" rel="noopener noreferrer" className="archive-repo mono-label">
                     OPEN REPOSITORY <ArrowUpRight aria-hidden="true" />
@@ -58,7 +54,7 @@ export default function ProjectArchive() {
         ))}
       </ol>
       <footer className="archive-footer content-width mono-label">
-        <span>END OF ARCHIVE</span>
+        <span>END OF SELECTED WORK</span>
         <Link to="/">RETURN TO HOME ↗</Link>
       </footer>
     </main>

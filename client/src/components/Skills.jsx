@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { useSpring, animated } from 'react-spring';
+import { useSpring, animated } from '@react-spring/web';
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 

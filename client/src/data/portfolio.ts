@@ -1,9 +1,11 @@
-import portfolioImage from "../assets/port.webp";
-import bookstoreImage from "../assets/bookstore.webp";
-import procterVisionImage from "../assets/procterVisionAI.webp";
-import emailBotImage from "../assets/emailbot.webp";
-import keyboardImage from "../assets/keyboard.webp";
-import examImage from "../assets/exam.webp";
+import aiSoftwareEngineerImage from "../assets/project-ai-software-engineer.png";
+import rockyTravelImage from "../assets/project-rocky-travel.png";
+import realWeekendImage from "../assets/project-real-weekend.png";
+import o2cIntelligenceImage from "../assets/project-o2c-intelligence.png";
+import sweetShopImage from "../assets/project-sweet-shop.png";
+import itAdminAgentImage from "../assets/project-it-admin-agent.png";
+import procureFlowImage from "../assets/project-procureflow.png";
+import loanEngineImage from "../assets/project-loan-engine.png";
 import awsCertificate from "../assets/AWS.webp";
 import agileCertificate from "../assets/IBM_agile.webp";
 import webCertificate from "../assets/IBM_WEB.webp";
@@ -136,84 +138,84 @@ export const portfolio = {
   ],
   // Add tools here; set liveUrl to enable the button or showLiveButton: false to hide it.
   tools: [],
-  // Add liveUrl to activate a button; set showLiveButton: false to remove it from a project.
   archiveProjects: [
     {
-      name: "My-PortFolio",
-      image: portfolioImage,
-      technologies: [
-        "React",
-        "Tailwindcss",
-        "css",
-        "vite",
-        "Framer Motions",
-        "Draggable Interface",
-      ],
+      name: "AI Software Engineer",
+      image: aiSoftwareEngineerImage,
+      technologies: ["Next.js", "FastAPI", "Tree-sitter", "Supabase", "GitHub Actions"],
+      features: ["Repository knowledge graph", "Impact and dead-code analysis", "Evidence-grounded bug investigation", "Reviewable patches with baseline/patched tests", "Feature-branch delivery"],
       description:
-        "A fully responsive and interactive personal portfolio website designed to highlight my skills, projects, and experience. The site features a unique book-style project layout, draggable Read More panels, custom dark mode toggle with animation, and smooth transitions — all optimized for performance and mobile responsiveness. Built to reflect both design and development proficiency.",
-      showLiveButton: true,
-      liveUrl: null,
-      github: "https://github.com/Rakesh-honawad/Portfolio.git",
+        "A repository-aware engineering workspace that parses code into a symbol and dependency graph, then uses retrieved evidence to explain code, trace change impact, and investigate bugs. Candidate fixes stay in an isolated workspace as reviewable diffs; baseline-versus-patched tests and explicit developer approval keep the workflow grounded. The AI proposes a hypothesis—the tests and human review decide.",
+      liveUrl: "https://mini-ai-workspace.vercel.app",
+      github: "https://github.com/Rakesh-honawad/AI-Software-Engineer",
     },
     {
-      name: "Inventory Management System",
-      image: null,
-      technologies: ["Spring Boot", "MongoDB", "REST API", "Postman"],
+      name: "Rocky Travel",
+      image: rockyTravelImage,
+      technologies: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Vercel"],
+      features: ["Holiday packages and itineraries", "Versioned package publishing", "Travel articles", "Role-based staff workspace", "Traveller enquiry management"],
       description:
-        "A backend application that manages product inventory using CRUD operations. Features include adding, updating, deleting, and retrieving products, as well as managing stock levels and identifying low-stock items. Built using Spring Boot and MongoDB with clean, modular service and controller layers.",
-      showLiveButton: true,
-      liveUrl: null,
-      github: "https://github.com/Rakesh-honawad/Inventory-Management-System",
+        "A full-stack travel website and staff workspace for Kerala and South India holidays. Travellers can browse packages, itineraries, articles, and submit trip enquiries; staff work in role-specific tools for package publishing, blog content, and enquiry follow-up. Optional AI helps staff draft or organize information, but its suggestions remain reviewable.",
+      liveUrl: "https://touroperatorswebsite.vercel.app/packages",
+      github: "https://github.com/Rakesh-honawad/vantage",
+      links: [{ label: "Staff workspace login", url: "https://touroperatorswebsite.vercel.app/login" }],
     },
     {
-      name: "ProcterVisionAI",
-      image: procterVisionImage,
-      technologies: ["Python", "OpenCV", "MediaPipe", "Gdrive"],
+      name: "Real Weekend",
+      image: realWeekendImage,
+      technologies: ["Next.js", "TypeScript", "Cloudflare Pages", "D1", "Open-Meteo"],
+      features: ["Place-first weekend planning", "Recent, dated traveller photos", "Time-aware spot planner", "Weather and Plan B suggestions", "Rating and photo moderation"],
       description:
-        "An AI-powered proctoring tool that records video only when multiple people are detected in the frame for over 3 seconds. This ensures intentional monitoring and reduces false alerts, enhancing exam security through smart computer vision.",
-      showLiveButton: true,
-      liveUrl: null,
-      github: "https://github.com/Rakesh-honawad/ProctorVisionAI",
+        "A weekend-trip planning companion that helps people decide what a destination is like before they go. Place ratings, recent dated photos, local updates, services, a five-day forecast, and a half-day-to-two-day planner bring the research together; a Plan B helps when weather or crowds change. The public demo uses clearly identified sample destination content and accepts traveller contributions.",
+      liveUrl: "https://real-weekend.pages.dev",
+      github: "https://github.com/Rakesh-honawad/real-weekend-redesign",
     },
     {
-      name: "Online Exam Proctering System",
-      image: examImage,
-      technologies: ["Node.js+Express.js", "React.js", "TenserFlow", "Jwt"],
+      name: "O2C Intelligence",
+      image: o2cIntelligenceImage,
+      technologies: ["React", "D3.js", "FastAPI", "Python", "SQLite", "Gemini / Groq"],
+      features: ["Graph from 19 SAP entity types", "Interactive order-to-cash visualization", "Natural-language questions translated to SQL", "SQL and result transparency", "Query guardrails and node highlighting"],
       description:
-        "An AI-powered web platform that enables secure online exams without human proctors. It supports real-time face monitoring, automatic cheating detection (like multiple faces, mobile phones, or absence of the user), and auto-submission of exams. Admins can track logs, scores, and manage exams efficiently.",
-      showLiveButton: true,
-      liveUrl: null,
-      github: "https://github.com/Rakesh-honawad/",
+        "A graph-based system for exploring SAP Order-to-Cash data across orders, deliveries, invoices, payments, and accounting. It loads 19 entity types into a connected graph, visualizes relationships, and answers natural-language questions using generated read-only SQL against the underlying data—showing the query and results while highlighting relevant nodes. The live demo is best viewed on desktop; the project README notes that the site is not yet responsive.",
+      liveUrl: "https://graph-based-data-modeling-and-query-sandy.vercel.app",
+      github: "https://github.com/Rakesh-honawad/Graph-Based-Data-Modeling-and-Query-System",
     },
     {
-      name: "MystiGlyph",
-      image: keyboardImage,
-      technologies: ["In - progress"],
+      name: "Sweet Shop",
+      image: sweetShopImage,
+      technologies: ["Java 17", "Spring Boot", "React", "TypeScript", "MongoDB", "JWT"],
+      features: ["Traditional-sweets storefront", "Search and category filters", "Cart and order tracking", "Real-time inventory controls", "Role-based admin tools"],
       description:
-        "MystiGlyph is a custom keyboard prototype designed to type in a symbolic or encrypted language for private messaging. It allows users to communicate using visually encoded symbols, enhancing privacy. Future plans include integrating AI for dynamic encryption and automated decoding.",
-      showLiveButton: true,
-      liveUrl: null,
-      github: "https://github.com/Rakesh-honawad/MystiGlyph",
+        "A full-stack e-commerce platform for traditional Indian sweets. Customers can browse and filter products, manage a cart, place orders, and track order status; administrators manage products, stock, users, and fulfilment. The project pairs a React/TypeScript storefront with a Spring Boot API, MongoDB storage, and JWT-based role access.",
+      liveUrl: "https://sweet-shop-management-system-khaki.vercel.app",
+      github: "https://github.com/Rakesh-honawad/Sweet-Shop-Management-System",
     },
     {
-      name: "Email-Bot",
-      image: emailBotImage,
-      technologies: ["Python", "PyPDF2", "Regex", "email.mime", "dotenv"],
+      name: "IT Admin Agent",
+      image: itAdminAgentImage,
+      technologies: ["Python", "FastAPI", "browser-use", "Playwright", "Groq", "SQLite"],
+      features: ["Natural-language IT tasks", "User onboarding and license assignment", "Session revocation and MFA reset", "Domain and step-count guardrails", "Per-step audit logs and screenshots"],
       description:
-        "A Python-based Email Automation Bot that reads recipient data from PDF files and sends customized emails to each person. Designed for bulk communication, it personalizes messages based on fields like name, email, and company. Ideal for marketing, HR, or academic use.",
-      showLiveButton: true,
-      liveUrl: null,
-      github: "https://github.com/Rakesh-honawad/Email-Bot",
+        "A browser-based agent demo that turns an IT request into visible actions in a web admin panel, such as onboarding a user, assigning a license, or locking down an account. It uses browser-use with Playwright rather than direct application APIs, and constrains runs with an allowed-domain policy, step and time limits, and confirmation for sensitive actions. Each run records an audit report and screenshots.",
+      github: "https://github.com/Rakesh-honawad/IT-admin-panel-",
     },
     {
-      name: "Bookstore Management",
-      image: bookstoreImage,
-      technologies: ["Go", "MySQL", "Gorilla Mux", "GORM"],
+      name: "ProcureFlow AI",
+      image: procureFlowImage,
+      technologies: ["React", "TypeScript", "Node.js", "Express", "Gemini", "SendGrid"],
+      features: ["Natural-language RFP drafting", "Structured requirements and line items", "Vendor management and email distribution", "AI proposal parsing", "Side-by-side comparison"],
       description:
-        "A backend service built using Go, Gorilla Mux, and GORM with MySQL integration. It supports full CRUD operations to manage book data via RESTful endpoints. Focused on performance, clean architecture, and efficient database handling.",
-      showLiveButton: true,
-      liveUrl: null,
-      github: "https://github.com/Rakesh-honawad/Book-store",
+        "An RFP and vendor-proposal workflow: describe a purchasing need, review an AI-structured request, select vendors, and compare parsed proposals with AI-assisted insights. The README documents simulated vendor responses for the demo; automatic inbound replies require additional email-domain configuration. The current backend uses an in-memory store, so this is best presented as a workflow prototype rather than a persistent production service.",
+      github: "https://github.com/Rakesh-honawad/ProcureFlow-AI",
+    },
+    {
+      name: "Loan Eligibility Engine",
+      image: loanEngineImage,
+      technologies: ["Python", "AWS Lambda", "Amazon S3", "PostgreSQL / RDS", "n8n", "Docker"],
+      features: ["CSV application intake", "Event-triggered validation and processing", "Eligibility and loan-product matching", "Applicant notifications", "Private-network AWS architecture"],
+      description:
+        "An event-driven backend pipeline for bulk loan applications. A CSV uploaded to S3 triggers a Lambda that validates and stores applicant data in PostgreSQL; n8n workflows evaluate eligibility, match loan products, and trigger notifications. The repository focuses on the serverless and networking architecture rather than a public interactive frontend, so GitHub is the available project link.",
+      github: "https://github.com/Rakesh-honawad/loan-eligibility-engine",
     },
   ],
   skillLayers: [

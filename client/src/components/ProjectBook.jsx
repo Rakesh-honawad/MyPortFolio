@@ -89,16 +89,10 @@ export default function ProjectBook({ projects }) {
               {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
             </ul>
             <div className="project-actions" aria-label={`${project.name} links`}>
-              {showLiveButton ? (
-                liveUrl ? (
-                  <a className="project-action project-action-primary" href={liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.name} live site`}>
-                    Live site <ArrowUpRight aria-hidden="true" />
-                  </a>
-                ) : (
-                  <button className="project-action project-action-primary project-action-placeholder" type="button" disabled title="Add a liveUrl in portfolio.ts to enable this link" aria-label={`${project.name} live site URL not set`}>
-                    Live site <ArrowUpRight aria-hidden="true" />
-                  </button>
-                )
+              {showLiveButton && liveUrl ? (
+                <a className="project-action project-action-primary" href={liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.name} live site`}>
+                  Live site <ArrowUpRight aria-hidden="true" />
+                </a>
               ) : null}
               {project.github ? (
                 <a className="project-action" href={project.github} target="_blank" rel="noreferrer">

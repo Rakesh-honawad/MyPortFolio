@@ -3,7 +3,6 @@ import { ArrowDown, ArrowUpRight, FileText, MapPin } from "lucide-react";
 import { portfolio } from "../data/portfolio";
 import DarkModeWire from "./DarkModeWire";
 import ProjectBook from "./ProjectBook";
-import StartupShowcase from "./StartupShowcase";
 import ToolsShowcase from "./ToolsShowcase";
 import CertificationsShowcase from "./CertificationsShowcase";
 
@@ -44,8 +43,8 @@ export default function PortfolioHome() {
               <p className="location-note"><MapPin aria-hidden="true" /> Based in Bengaluru · Open to opportunities</p>
             </div>
             <a className="intro-image-link" href="#work" aria-label="Scroll to selected projects">
-              <div className="intro-image intro-image-large"><img src={projects[6].image} alt="A bookshelf from the Bookstore Management project" /></div>
-              <div className="intro-image intro-image-small"><img src={projects[0].image} alt="Preview of the portfolio project" /></div>
+              <div className="intro-image intro-image-large"><img src={projects[2].image} alt="Weekend travel planning interface preview" /></div>
+              <div className="intro-image intro-image-small"><img src={projects[0].image} alt="AI software engineering workspace preview" /></div>
               <span className="image-note">A FEW THINGS I&apos;VE MADE <ArrowDown aria-hidden="true" /></span>
             </a>
           </motion.div>
@@ -57,10 +56,9 @@ export default function PortfolioHome() {
               <p className="eyebrow">SELECTED WORK</p>
               <h2 id="work-title">A closer look at what I&apos;ve built.</h2>
             </div>
-            <p className="section-aside">One project at a time. Flip through the work, images, and links.</p>
+            <p className="section-aside">Ranked by engineering depth, product maturity, and verification evidence. Open each project for its explanation, stack, and links.</p>
           </div>
           <ProjectBook projects={projects} />
-          <StartupShowcase ideas={portfolio.featuredProjects.slice(0, 3)} />
           <ToolsShowcase tools={portfolio.tools} />
           <CertificationsShowcase certificates={portfolio.certifications} />
         </section>
