@@ -11,7 +11,6 @@ export default function PortfolioHome() {
   const reducedMotion = useReducedMotion();
   const { profile } = portfolio;
   const projects = portfolio.archiveProjects;
-
   return (
     <div className="portfolio-shell">
       <a className="skip-link" href="#main-content">Skip to content</a>
@@ -44,8 +43,8 @@ export default function PortfolioHome() {
               <p className="location-note"><MapPin aria-hidden="true" /> Based in Bengaluru · Open to opportunities</p>
             </div>
             <a className="intro-image-link" href="#work" aria-label="Scroll to selected projects">
-              <div className="intro-image intro-image-large"><img src={projects[2].image} alt="Weekend travel planning interface preview" /></div>
-              <div className="intro-image intro-image-small"><img src={projects[0].image} alt="AI software engineering workspace preview" /></div>
+              <div className="intro-image intro-image-small"><img src={projects[2].image} alt="Weekend travel planning interface preview" /></div>
+              <div className="intro-image intro-image-large"><img src={projects[0].image} alt="AI software engineering workspace preview" /></div>
               <span className="image-note">A FEW THINGS I&apos;VE MADE <ArrowDown aria-hidden="true" /></span>
             </a>
           </motion.div>

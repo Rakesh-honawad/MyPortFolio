@@ -1,4 +1,10 @@
 import aiSoftwareEngineerImage from "../assets/project-ai-software-engineer.png";
+import aiSoftwareEngineerImage1 from "../assets/project-ai-software-engineer1.png";
+import aiSoftwareEngineerImage2 from "../assets/project-ai-software-engineer2.png";
+import aiSoftwareEngineerImage3 from "../assets/project-ai-software-engineer3.png";
+import aiSoftwareEngineerImage4 from "../assets/project-ai-software-engineer4.png";
+import aiSoftwareEngineerImage5 from "../assets/project-ai-software-engineer5.png";
+import aiSoftwareEngineerImage6 from "../assets/project-ai-software-engineer6.png";
 import rockyTravelImage from "../assets/project-rocky-travel.png";
 import realWeekendImage from "../assets/project-real-weekend.png";
 import o2cIntelligenceImage from "../assets/project-o2c-intelligence.png";
@@ -108,7 +114,18 @@ export const portfolio = {
   archiveProjects: [
     {
       name: "AI Software Engineer",
+      // `image` stays the first screenshot: the home page hero reads projects[0].image.
       image: aiSoftwareEngineerImage,
+      // `images` powers the image arrows in the project book.
+      images: [
+        aiSoftwareEngineerImage,
+        aiSoftwareEngineerImage1,
+        aiSoftwareEngineerImage2,
+        aiSoftwareEngineerImage3,
+        aiSoftwareEngineerImage4,
+        aiSoftwareEngineerImage5,
+        aiSoftwareEngineerImage6,
+      ],
       technologies: ["Next.js", "FastAPI", "Tree-sitter", "Supabase", "GitHub Actions"],
       features: ["Repository knowledge graph", "Impact and dead-code analysis", "Evidence-grounded bug investigation", "Reviewable patches with baseline/patched tests", "Feature-branch delivery"],
       description:

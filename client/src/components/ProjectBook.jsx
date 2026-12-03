@@ -8,9 +8,12 @@ export default function ProjectBook({ projects }) {
   const [swipeDirection, setSwipeDirection] = useState(1);
   const [moreOpen, setMoreOpen] = useState(false);
   const touchStartX = useRef(null);
+  // "image" when the swipe started on the picture of a multi-image project, otherwise "project".
+  const swipeMode = useRef("project");
   const reducedMotion = useReducedMotion();
   const project = projects[activeProject];
   const images = project.images?.length ? project.images : project.image ? [project.image] : [];
+  const hasManyImages = images.length > 1;
   const liveUrl = typeof project.liveUrl === "string" ? project.liveUrl.trim() : "";
   const showLiveButton = project.showLiveButton !== false;
   const loomUrl = project.loomUrl || project.loom;
@@ -25,18 +28,28 @@ export default function ProjectBook({ projects }) {
     setMoreOpen(false);
   };
 
+  const changeImage = (direction) => {
+    if (!images.length) return;
+    setActiveImage((index) => (index + direction + images.length) % images.length);
+  };
+
   const finishSwipe = (clientX) => {
     if (touchStartX.current === null) return;
     const distance = clientX - touchStartX.current;
     touchStartX.current = null;
     if (Math.abs(distance) < 55) return;
     const direction = distance < 0 ? 1 : -1;
-    changeProject(activeProject + direction, direction);
+    if (swipeMode.current === "image") {
+      changeImage(direction);
+    } else {
+      changeProject(activeProject + direction, direction);
+    }
   };
 
   const handlePointerDown = (event) => {
     if (event.button !== 0 || event.target.closest("button, a, input, select, textarea")) return;
     touchStartX.current = event.clientX;
+    swipeMode.current = hasManyImages && event.target.closest(".project-page-frame") ? "image" : "project";
     event.currentTarget.setPointerCapture(event.pointerId);
   };
 
@@ -47,9 +60,9 @@ export default function ProjectBook({ projects }) {
 
   const handlePointerUp = (event) => finishSwipe(event.clientX);
 
-  const changeImage = (direction) => {
-    setActiveImage((index) => (index + direction + images.length) % images.length);
-  };
+  // On the picture: arrows change the image when the project has several, otherwise the project.
+  const turnPrevious = () => (hasManyImages ? changeImage(-1) : changeProject(activeProject - 1, -1));
+  const turnNext = () => (hasManyImages ? changeImage(1) : changeProject(activeProject + 1, 1));
 
   return (
     <div className="project-book" aria-label="Project showcase">
@@ -71,6 +84,7 @@ export default function ProjectBook({ projects }) {
         <motion.article
           className="project-spread"
           key={project.name}
+          style={{ touchAction: "pan-y" }}
           initial={reducedMotion ? false : { opacity: 0, rotateY: swipeDirection > 0 ? 12 : -12, x: swipeDirection > 0 ? 26 : -26 }}
           animate={{ opacity: 1, rotateY: 0, x: 0 }}
           exit={reducedMotion ? { opacity: 0 } : { opacity: 0, rotateY: swipeDirection > 0 ? -15 : 15, x: swipeDirection > 0 ? -20 : 20 }}
@@ -89,10 +103,16 @@ export default function ProjectBook({ projects }) {
               {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
             </ul>
             <div className="project-actions" aria-label={`${project.name} links`}>
-              {showLiveButton && liveUrl ? (
-                <a className="project-action project-action-primary" href={liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.name} live site`}>
-                  Live site <ArrowUpRight aria-hidden="true" />
-                </a>
+              {showLiveButton ? (
+                liveUrl ? (
+                  <a className="project-action project-action-primary" href={liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.name} live site`}>
+                    Live site <ArrowUpRight aria-hidden="true" />
+                  </a>
+                ) : (
+                  <button className="project-action project-action-primary project-action-placeholder" type="button" disabled title="Add a liveUrl in portfolio.ts to enable this link" aria-label={`${project.name} live site URL not set`}>
+                    Live site <ArrowUpRight aria-hidden="true" />
+                  </button>
+                )
               ) : null}
               {project.github ? (
                 <a className="project-action" href={project.github} target="_blank" rel="noreferrer">
@@ -159,36 +179,36 @@ export default function ProjectBook({ projects }) {
                   transition={{ duration: reducedMotion ? 0.12 : 0.3, ease: "easeOut" }}
                 >
                   {currentImage ? (
-                    <img src={currentImage} alt={`${project.name} preview ${activeImage + 1}`} />
+                    <img src={currentImage} alt={`${project.name} preview ${activeImage + 1}`} draggable={false} />
                   ) : (
                     <div className="project-art-placeholder" aria-hidden="true"><span>{project.name.slice(0, 1)}</span><small>PROJECT PREVIEW</small></div>
                   )}
                   <span className="project-image-count mono-label">{String(activeImage + 1).padStart(2, "0")} / {String(Math.max(images.length, 1)).padStart(2, "0")}</span>
                 </motion.div>
               </AnimatePresence>
-              {projects.length > 1 ? (
+              {hasManyImages || projects.length > 1 ? (
                 <>
                   <button
                     className="project-page-turn project-page-turn-previous"
                     type="button"
-                    onClick={() => changeProject(activeProject - 1, -1)}
-                    aria-label="Previous project"
-                    title="Previous project"
+                    onClick={turnPrevious}
+                    aria-label={hasManyImages ? "Previous image" : "Previous project"}
+                    title={hasManyImages ? "Previous image" : "Previous project"}
                   >
                     <ArrowLeft aria-hidden="true" />
                   </button>
                   <button
                     className="project-page-turn project-page-turn-next"
                     type="button"
-                    onClick={() => changeProject(activeProject + 1, 1)}
-                    aria-label="Next project"
-                    title="Next project"
+                    onClick={turnNext}
+                    aria-label={hasManyImages ? "Next image" : "Next project"}
+                    title={hasManyImages ? "Next image" : "Next project"}
                   >
                     <ArrowRight aria-hidden="true" />
                   </button>
                 </>
               ) : null}
-              {images.length > 1 ? (
+              {hasManyImages ? (
                 <div className="project-image-controls" aria-label="Project images">
                   <button type="button" onClick={() => changeImage(-1)} aria-label="Previous project image"><ArrowLeft aria-hidden="true" /></button>
                   <span className="mono-label">IMAGE {activeImage + 1} OF {images.length}</span>
@@ -197,7 +217,7 @@ export default function ProjectBook({ projects }) {
               ) : null}
             </div>
             <div className="project-book-footer mono-label">
-              <span>PROJECT NOTES</span>
+              <span>{hasManyImages ? "SWIPE OR USE ARROWS FOR MORE IMAGES" : "PROJECT NOTES"}</span>
               <span>{String(activeProject + 1).padStart(2, "0")} — {String(projects.length).padStart(2, "0")}</span>
             </div>
           </div>
